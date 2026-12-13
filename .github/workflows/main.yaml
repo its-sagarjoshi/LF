@@ -1,0 +1,27 @@
+name: Create and Commit File
+
+on: [push]
+
+jobs:
+  commit-file:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create new file
+        run: |
+          echo "Hello from GitHub Actions" > generated.txt
+
+      - name: Commit and push new file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: add generated.txt"
+            git push
+          fi
